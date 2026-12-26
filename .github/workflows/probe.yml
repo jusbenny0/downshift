@@ -1,0 +1,29 @@
+name: probe
+on: {push: {branches: ['ci/kontrola-select-window-blur']}}
+permissions: {contents: read}
+jobs:
+  probe:
+    strategy: {fail-fast: false, matrix: {include: [{os: ubuntu-latest, browser: chrome}, {os: ubuntu-latest, browser: firefox}, {os: macos-latest, browser: safari}]}}
+    runs-on: ${{matrix.os}}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          git clone -q https://github.com/jusbenny0/downshift src-fix
+          git -C src-fix checkout -q 6bf8e3e50e09028e500b100b20adcbc8c0e75469
+          git clone -q src-fix src-base
+          git -C src-base checkout -q 6bf8e3e50e09028e500b100b20adcbc8c0e75469~1
+          git -C src-base log --oneline -1
+      - run: |
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund esbuild@0.25.0 react@18.3.1 react-dom@18.3.1 prop-types@15.8.1 react-is@18.2.0 compute-scroll-into-view@3.1.0 tslib@2.6.2 @babel/runtime@7.24.5
+          node probe/build.mjs base && node probe/build.mjs fix
+      - run: python3 -m venv v && v/bin/pip -q install selenium==4.27.1
+      - if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox >/dev/null
+          Xvfb :99 -screen 0 1400x1000x24 & sleep 2
+          export DISPLAY=:99; openbox & sleep 1
+          v/bin/python probe/run.py ${{matrix.browser}}
+      - if: matrix.os == 'macos-latest'
+        run: sudo safaridriver --enable; v/bin/python probe/run.py safari
