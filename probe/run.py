@@ -32,7 +32,6 @@ S = [
  ('shadow Tab next', '&shadow=1', lambda: keys(Keys.TAB)), ('shadow Tab last', '&shadow=1&last', lambda: keys(Keys.TAB)),
  ('shadow+env Tab next', '&shadow=env', lambda: keys(Keys.TAB)), ('shadow+env Tab last', '&shadow=env&last', lambda: keys(Keys.TAB)),
  ('shadow+env new tab', '&shadow=env', lambda: newwin('tab')),
- ("return to window", "", lambda: newwin("tab")),
 ]
 for name, q, act in S:
     print('##', name)

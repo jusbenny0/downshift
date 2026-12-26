@@ -9,7 +9,7 @@ window.selected = null
 const desc = n => n === null ? 'null' : n === undefined ? 'undefined' : (n.id || n.nodeName)
 let root, env
 function common() {
-  return {items, ...(env ? {environment: env} : {}),
+  return {items, ...(kind === 'select' ? {toggleButtonId: 't'} : {inputId: 't'}), ...(env ? {environment: env} : {}),
     onSelectedItemChange: c => { window.selected = c.selectedItem },
     stateReducer: (s, a) => {
       if (/blur/i.test(String(a.type)) || [useSelect.stateChangeTypes.ToggleButtonBlur].includes(a.type) && kind === 'select')
