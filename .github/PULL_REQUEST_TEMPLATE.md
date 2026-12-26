@@ -14,32 +14,30 @@ Please fill out the information below to expedite the review and (hopefully)
 merge of your pull request!
 -->
 
-# Pull Request
-
-## What
-
 <!-- What changes are being made? (What feature/bug is being fixed here?) -->
 
-## Why
+**What**:
 
 <!-- Why are these changes necessary? -->
 
-## How
+**Why**:
 
 <!-- How were these changes implemented? -->
 
-## Changes
+**How**:
 
-<!-- List the specific changes made (files modified, configurations updated, etc.) -->
+<!-- Have you done all of these things?  -->
 
-## Checklist
+**Checklist**:
 
 <!-- add "N/A" to the end of each line that's irrelevant to your changes -->
+
 <!-- to check an item, place an "x" in the box like so: "- [x] Documentation" -->
 
 - [ ] Documentation
 - [ ] Tests
 - [ ] TypeScript Types
+- [ ] Flow Types
 - [ ] Ready to be merged
       <!-- In your opinion, is this ready to be merged as soon as it's reviewed? -->
 
