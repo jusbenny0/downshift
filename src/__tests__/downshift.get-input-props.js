@@ -497,6 +497,41 @@ test('escape on an input with a selection and closed menu should reset downshift
   )
 })
 
+test('escape preserves the selection when the controlled menu is open', () => {
+  const onStateChange = jest.fn()
+  const onChange = jest.fn()
+  const props = {initialSelectedItem: colors[0], onStateChange, onChange}
+  const {Component, rerender, escapeOnInput, childrenSpy, input} =
+    renderDownshift({props: {...props, isOpen: false}})
+  rerender(<Component {...props} isOpen />)
+
+  escapeOnInput()
+
+  expect(onStateChange).toHaveBeenCalledWith(
+    expect.objectContaining({isOpen: false}),
+    expect.anything(),
+  )
+  expect(childrenSpy).toHaveBeenLastCalledWith(
+    expect.objectContaining({selectedItem: colors[0]}),
+  )
+  expect(input).toHaveValue(colors[0])
+  expect(onChange).not.toHaveBeenCalled()
+})
+
+test('escape clears the selection when the controlled menu is closed', () => {
+  const props = {initialSelectedItem: colors[0]}
+  const {Component, rerender, escapeOnInput, childrenSpy, input} =
+    renderDownshift({props: {...props, isOpen: true}})
+  rerender(<Component {...props} isOpen={false} />)
+
+  escapeOnInput()
+
+  expect(childrenSpy).toHaveBeenLastCalledWith(
+    expect.objectContaining({selectedItem: null}),
+  )
+  expect(input).toHaveValue('')
+})
+
 test('on input blur resets the state', () => {
   const {blurOnInput, childrenSpy, items} = setupDownshiftWithState()
   blurOnInput()
