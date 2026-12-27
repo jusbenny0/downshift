@@ -311,6 +311,7 @@ function useSelect<Item>(
     [dispatch, setGetterPropCallInfo, elementIds],
   ) as UseSelectGetMenuProps
 
+  const itemCount = Array.isArray(items) ? items.length : 0
   const getToggleButtonProps = useCallback(
     (
       toggleButtonProps?: UseSelectGetToggleButtonPropsOptions,
@@ -369,7 +370,7 @@ function useSelect<Item>(
           },
         ),
         'aria-activedescendant':
-          isOpen && highlightedIndex > -1
+          isOpen && highlightedIndex > -1 && highlightedIndex < itemCount
             ? elementIds.getItemId(highlightedIndex)
             : '',
         'aria-controls': elementIds.menuId,
@@ -417,6 +418,7 @@ function useSelect<Item>(
       environment,
       isOpen,
       highlightedIndex,
+      itemCount,
       mouseAndTouchTrackers,
       setGetterPropCallInfo,
       toggleButtonKeyDownHandlers,

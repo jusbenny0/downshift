@@ -51,6 +51,36 @@ beforeEach(jest.resetAllMocks)
 afterAll(jest.restoreAllMocks)
 
 describe('getInputProps', () => {
+  test.each(['uncontrolled', 'controlled'])(
+    'clears the active descendant when items shrink (%s highlight)',
+    mode => {
+      const openProps =
+        mode === 'controlled'
+          ? {isOpen: true, highlightedIndex: 1}
+          : {initialIsOpen: true, initialHighlightedIndex: 1}
+      const {rerender} = renderCombobox({
+        ...openProps,
+        items: ['Apple', 'Banana'],
+      })
+
+      expect(getInput()).toHaveAttribute(
+        'aria-activedescendant',
+        getItems()[1].id,
+      )
+
+      rerender({...openProps, items: ['Apple', 'Cherry']})
+
+      expect(getInput()).toHaveAttribute(
+        'aria-activedescendant',
+        getItems()[1].id,
+      )
+
+      rerender({...openProps, items: ['Apple']})
+
+      expect(getInput()).toHaveAttribute('aria-activedescendant', '')
+    },
+  )
+
   describe('hook props', () => {
     test('returns an object with some default props', () => {
       const {result} = renderUseCombobox()

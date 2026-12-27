@@ -424,6 +424,7 @@ function useCombobox<Item>(
     [dispatch, isOpen, elementIds],
   ) as UseComboboxGetToggleButtonProps
 
+  const itemCount = Array.isArray(items) ? items.length : 0
   const getInputProps = useCallback(
     (
       inputProps?: UseComboboxGetInputPropsOptions,
@@ -539,7 +540,7 @@ function useCombobox<Item>(
           inputRef.current = inputNode
         }),
         'aria-activedescendant':
-          isOpen && highlightedIndex > -1
+          isOpen && highlightedIndex > -1 && highlightedIndex < itemCount
             ? elementIds.getItemId(highlightedIndex)
             : '',
         'aria-autocomplete': 'list',
@@ -564,6 +565,7 @@ function useCombobox<Item>(
       inputKeyDownHandlers,
       isOpen,
       highlightedIndex,
+      itemCount,
       inputValue,
       mouseAndTouchTrackers,
       setGetterPropCallInfo,
