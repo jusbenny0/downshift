@@ -52,13 +52,12 @@ beforeEach(jest.resetAllMocks)
 afterAll(jest.restoreAllMocks)
 
 describe('getToggleButtonProps', () => {
-  test.each(['uncontrolled', 'controlled'])(
+  test.each([
+    ['uncontrolled', {initialIsOpen: true, initialHighlightedIndex: 1}],
+    ['controlled', {isOpen: true, highlightedIndex: 1}],
+  ])(
     'clears the active descendant when items shrink (%s highlight)',
-    mode => {
-      const openProps =
-        mode === 'controlled'
-          ? {isOpen: true, highlightedIndex: 1}
-          : {initialIsOpen: true, initialHighlightedIndex: 1}
+    (_mode, openProps) => {
       const {rerender} = renderSelect({
         ...openProps,
         items: ['Apple', 'Banana'],
